@@ -12,6 +12,7 @@ ENV/
 *.egg-info/
 
 README.md
+DEPLOY.md
 
 # Flask
 instance/
