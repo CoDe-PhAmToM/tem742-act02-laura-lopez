@@ -1,0 +1,207 @@
+{% extends 'base.html' %}
+
+{% block title %}Inscripción — {{ evento.nombre }}{% endblock %}
+
+{% block content %}
+
+<section class="bg-gradient-andes text-white py-14">
+  <div class="container-app text-center">
+    <span class="badge glass text-white mb-4">Formulario oficial</span>
+    <h1 class="text-4xl sm:text-5xl font-display font-bold mb-4">Inscripción al Summit</h1>
+    <p class="text-andes-100 max-w-2xl mx-auto">
+      Completa el formulario y asegura tu lugar en AndesCode Summit 2026.
+    </p>
+  </div>
+</section>
+
+<section class="section bg-grafito-50">
+  <div class="container-app max-w-4xl">
+
+    <form action="{{ url_for('inscripcion') }}" method="POST" novalidate
+          class="card p-6 sm:p-10 space-y-8">
+
+      {# ===== Datos personales ===== #}
+      <div>
+        <h2 class="text-xl font-display font-bold text-grafito-900 mb-1">
+          1. Datos personales
+        </h2>
+        <p class="text-sm text-grafito-500 mb-6">
+          Necesitamos tus datos básicos para emitir la credencial.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="nombre" class="form-label">Nombre(s) <span class="text-red-500">*</span></label>
+            <input type="text" id="nombre" name="nombre" required minlength="2" maxlength="50"
+                   value="{{ datos.nombre or '' }}"
+                   placeholder="Jhon Kevin"
+                   class="form-input" />
+          </div>
+          <div>
+            <label for="apellido" class="form-label">Apellidos <span class="text-red-500">*</span></label>
+            <input type="text" id="apellido" name="apellido" required minlength="2" maxlength="50"
+                   value="{{ datos.apellido or '' }}"
+                   placeholder="Laura Lopez"
+                   class="form-input" />
+          </div>
+          <div>
+            <label for="email" class="form-label">Email <span class="text-red-500">*</span></label>
+            <input type="email" id="email" name="email" required
+                   value="{{ datos.email or '' }}"
+                   placeholder="tu@correo.com"
+                   class="form-input" />
+          </div>
+          <div>
+            <label for="telefono" class="form-label">Teléfono <span class="text-red-500">*</span></label>
+            <input type="tel" id="telefono" name="telefono" required
+                   pattern="[0-9+\-\s]{7,20}"
+                   value="{{ datos.telefono or '' }}"
+                   placeholder="+591 70000000"
+                   class="form-input" />
+          </div>
+          <div>
+            <label for="carnet" class="form-label">Carnet de identidad <span class="text-red-500">*</span></label>
+            <input type="text" id="carnet" name="carnet" required
+                   pattern="[0-9]{5,12}"
+                   value="{{ datos.carnet or '' }}"
+                   placeholder="9952909"
+                   class="form-input" />
+          </div>
+          <div>
+            <label for="institucion" class="form-label">Institución / Empresa <span class="text-red-500">*</span></label>
+            <input type="text" id="institucion" name="institucion" required
+                   value="{{ datos.institucion or '' }}"
+                   placeholder="UPEA — Ingeniería de Sistemas"
+                   class="form-input" />
+          </div>
+        </div>
+      </div>
+
+      {# ===== Perfil ===== #}
+      <div class="border-t border-grafito-100 pt-8">
+        <h2 class="text-xl font-display font-bold text-grafito-900 mb-1">
+          2. Tu perfil
+        </h2>
+        <p class="text-sm text-grafito-500 mb-6">
+          Esto nos ayuda a preparar mejor las sesiones.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="tipo_participante" class="form-label">Tipo de participante <span class="text-red-500">*</span></label>
+            <select id="tipo_participante" name="tipo_participante" required class="form-select">
+              <option value="">Selecciona una opción</option>
+              <option value="estudiante" {% if datos.tipo_participante == 'estudiante' %}selected{% endif %}>Estudiante</option>
+              <option value="profesional" {% if datos.tipo_participante == 'profesional' %}selected{% endif %}>Profesional</option>
+              <option value="docente" {% if datos.tipo_participante == 'docente' %}selected{% endif %}>Docente / Investigador</option>
+              <option value="otro" {% if datos.tipo_participante == 'otro' %}selected{% endif %}>Otro</option>
+            </select>
+          </div>
+          <div>
+            <label for="talla_camiseta" class="form-label">Talla de camiseta <span class="text-red-500">*</span></label>
+            <select id="talla_camiseta" name="talla_camiseta" required class="form-select">
+              <option value="">Selecciona una talla</option>
+              {% for t in ['XS','S','M','L','XL','XXL'] %}
+              <option value="{{ t }}" {% if datos.talla_camiseta == t %}selected{% endif %}>{{ t }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <div class="mt-5">
+          <label class="form-label">Modalidad de participación <span class="text-red-500">*</span></label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="card p-4 flex items-center gap-3 cursor-pointer hover:border-andes-500 border-2 {% if datos.modalidad == 'presencial' %}border-andes-500 bg-andes-50{% else %}border-grafito-200{% endif %}">
+              <input type="radio" name="modalidad" value="presencial" required
+                     {% if datos.modalidad == 'presencial' %}checked{% endif %}
+                     class="form-radio" />
+              <div>
+                <div class="font-semibold text-grafito-900">🎟️ Presencial</div>
+                <div class="text-xs text-grafito-500">Hotel Radisson, La Paz</div>
+              </div>
+            </label>
+            <label class="card p-4 flex items-center gap-3 cursor-pointer hover:border-andes-500 border-2 {% if datos.modalidad == 'virtual' %}border-andes-500 bg-andes-50{% else %}border-grafito-200{% endif %}">
+              <input type="radio" name="modalidad" value="virtual" required
+                     {% if datos.modalidad == 'virtual' %}checked{% endif %}
+                     class="form-radio" />
+              <div>
+                <div class="font-semibold text-grafito-900">💻 Virtual</div>
+                <div class="text-xs text-grafito-500">Streaming HD en vivo</div>
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      {# ===== Talleres ===== #}
+      <div class="border-t border-grafito-100 pt-8">
+        <h2 class="text-xl font-display font-bold text-grafito-900 mb-1">
+          3. Talleres de interés <span class="text-red-500">*</span>
+        </h2>
+        <p class="text-sm text-grafito-500 mb-6">
+          Selecciona los talleres que te interesan (al menos uno).
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {% for taller in talleres %}
+          <label class="flex items-start gap-3 p-3 rounded-xl border-2 border-grafito-200 cursor-pointer hover:border-andes-400 hover:bg-andes-50/50 transition-colors">
+            <input type="checkbox" name="talleres" value="{{ taller }}"
+                   {% if taller in (datos.talleres or []) %}checked{% endif %}
+                   class="form-checkbox mt-0.5" />
+            <span class="text-sm text-grafito-800">{{ taller }}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+
+      {# ===== Extras ===== #}
+      <div class="border-t border-grafito-100 pt-8">
+        <h2 class="text-xl font-display font-bold text-grafito-900 mb-1">
+          4. Información adicional
+        </h2>
+        <p class="text-sm text-grafito-500 mb-6">Opcional pero útil.</p>
+
+        <div class="space-y-5">
+          <div>
+            <label for="dieta" class="form-label">Preferencia alimenticia</label>
+            <select id="dieta" name="dieta" class="form-select">
+              <option value="ninguna" {% if datos.dieta == 'ninguna' %}selected{% endif %}>Sin restricciones</option>
+              <option value="vegetariana" {% if datos.dieta == 'vegetariana' %}selected{% endif %}>Vegetariana</option>
+              <option value="vegana" {% if datos.dieta == 'vegana' %}selected{% endif %}>Vegana</option>
+              <option value="sin_gluten" {% if datos.dieta == 'sin_gluten' %}selected{% endif %}>Sin gluten</option>
+            </select>
+          </div>
+          <div>
+            <label for="comentarios" class="form-label">Comentarios o expectativas</label>
+            <textarea id="comentarios" name="comentarios" rows="4" maxlength="500"
+                      placeholder="¿Qué esperas aprender en el Summit?"
+                      class="form-textarea">{{ datos.comentarios or '' }}</textarea>
+          </div>
+        </div>
+      </div>
+
+      {# ===== Términos y envío ===== #}
+      <div class="border-t border-grafito-100 pt-8">
+        <label class="flex items-start gap-3 cursor-pointer">
+          <input type="checkbox" name="acepta_terminos" required
+                 {% if datos.acepta_terminos %}checked{% endif %}
+                 class="form-checkbox mt-0.5" />
+          <span class="text-sm text-grafito-700">
+            Acepto los <a href="#" class="text-andes-600 font-semibold hover:underline">términos y condiciones</a>
+            y la <a href="#" class="text-andes-600 font-semibold hover:underline">política de privacidad</a>
+            del evento. <span class="text-red-500">*</span>
+          </span>
+        </label>
+
+        <div class="flex flex-col sm:flex-row gap-3 mt-8">
+          <button type="submit" class="btn-primary text-lg flex-1">
+            🚀 Confirmar mi inscripción
+          </button>
+          <a href="{{ url_for('index') }}" class="btn-secondary">Cancelar</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+{% endblock %}

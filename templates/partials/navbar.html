@@ -1,0 +1,53 @@
+<nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-grafito-900/5 shadow-sm">
+  <div class="container-app">
+    <div class="flex items-center justify-between h-16">
+
+      {# Logo #}
+      <a href="{{ url_for('index') }}" class="flex items-center gap-2 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-andes flex items-center justify-center text-white font-display font-bold text-xl shadow-md group-hover:shadow-lg group-hover:scale-105 transition-all">
+          A
+        </div>
+        <div class="hidden sm:block">
+          <div class="font-display font-bold text-grafito-900 leading-tight">AndesCode</div>
+          <div class="text-xs text-grafito-500 leading-tight">Summit 2026</div>
+        </div>
+      </a>
+
+      {# Links desktop #}
+      <div class="hidden md:flex items-center gap-1">
+        <a href="{{ url_for('index') }}"
+           class="px-4 py-2 rounded-lg font-medium text-grafito-700 hover:text-andes-700 hover:bg-andes-50 transition-colors">
+          Inicio
+        </a>
+        <a href="{{ url_for('agenda') }}"
+           class="px-4 py-2 rounded-lg font-medium text-grafito-700 hover:text-andes-700 hover:bg-andes-50 transition-colors">
+          Agenda
+        </a>
+        <a href="{{ url_for('ponentes') }}"
+           class="px-4 py-2 rounded-lg font-medium text-grafito-700 hover:text-andes-700 hover:bg-andes-50 transition-colors">
+          Ponentes
+        </a>
+        <a href="{{ url_for('inscripcion') }}" class="btn-primary ml-2">
+          Inscribirme
+        </a>
+      </div>
+
+      {# Botón menú móvil #}
+      <button id="menu-toggle"
+              class="md:hidden p-2 rounded-lg text-grafito-700 hover:bg-andes-50"
+              aria-label="Abrir menú">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    {# Menú móvil #}
+    <div id="mobile-menu" class="hidden md:hidden pb-4 space-y-1">
+      <a href="{{ url_for('index') }}" class="block px-4 py-3 rounded-lg font-medium text-grafito-700 hover:bg-andes-50">Inicio</a>
+      <a href="{{ url_for('agenda') }}" class="block px-4 py-3 rounded-lg font-medium text-grafito-700 hover:bg-andes-50">Agenda</a>
+      <a href="{{ url_for('ponentes') }}" class="block px-4 py-3 rounded-lg font-medium text-grafito-700 hover:bg-andes-50">Ponentes</a>
+      <a href="{{ url_for('inscripcion') }}" class="btn-primary w-full mt-2">Inscribirme</a>
+    </div>
+  </div>
+</nav>

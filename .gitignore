@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv/
+.env
+*.egg-info/
+
+README.md
+
+# Flask
+instance/
+.webassets-cache
+
+# Node (Tailwind)
+node_modules/
+package-lock.json
+npm-debug.log*
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Logs
+*.log
+
+# Datos locales (mantener la carpeta pero no el contenido en git)
+# data/inscritos.json   # <-- descomenta si NO quieres versionar los inscritos
+
+# Tailwind output (se compila en cada build)
+# static/css/output.css

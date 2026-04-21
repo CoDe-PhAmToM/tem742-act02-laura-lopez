@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block title %}Agenda — {{ evento.nombre }}{% endblock %}
+
+{% block content %}
+
+{# Hero secundario #}
+<section class="bg-gradient-andes text-white py-16">
+  <div class="container-app text-center">
+    <span class="badge glass text-white mb-4">Programa oficial</span>
+    <h1 class="text-4xl sm:text-5xl font-display font-bold mb-4">Agenda del Summit</h1>
+    <p class="text-andes-100 max-w-2xl mx-auto">
+      Tres días, {{ evento.estadisticas.ponentes }} ponentes y {{ evento.estadisticas.talleres }} talleres prácticos.
+      Explora el programa completo.
+    </p>
+  </div>
+</section>
+
+{# Timeline #}
+<section class="section">
+  <div class="container-app">
+    {% for dia in agenda %}
+    <div class="mb-16">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-8 pb-4 border-b-2 border-andes-600">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-display font-bold text-grafito-900">
+            {{ dia.dia }}
+          </h2>
+          <p class="text-andes-600 font-semibold mt-1">{{ dia.subtitulo }}</p>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        {% for sesion in dia.sesiones %}
+        <div class="card p-5 flex flex-col sm:flex-row gap-4">
+          <div class="sm:w-36 flex-shrink-0">
+            <div class="text-sm font-mono font-bold text-andes-600">{{ sesion.hora }}</div>
+          </div>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="badge-{{ sesion.tipo }}">{{ sesion.tipo }}</span>
+            </div>
+            <h3 class="font-display font-bold text-grafito-900 text-lg">
+              {{ sesion.titulo }}
+            </h3>
+            {% if sesion.ponente %}
+            <p class="text-sm text-grafito-600 mt-1">
+              🎤 <span class="font-medium">{{ sesion.ponente }}</span>
+            </p>
+            {% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+{# Talleres destacados #}
+<section class="section bg-grafito-50">
+  <div class="container-app">
+    <div class="text-center mb-12">
+      <span class="badge bg-turquesa-400/20 text-turquesa-600 mb-4">Hands-on</span>
+      <h2 class="section-title">Talleres prácticos</h2>
+      <p class="section-subtitle">
+        Sesiones de 90 minutos con ejercicios en vivo. Trae tu laptop y sal con código funcionando.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto">
+      {% for taller in talleres %}
+      <div class="card p-5 flex items-center gap-4">
+        <div class="w-10 h-10 rounded-xl bg-andes-100 text-andes-700 flex items-center justify-center font-display font-bold flex-shrink-0">
+          {{ loop.index }}
+        </div>
+        <div class="font-medium text-grafito-800">{{ taller }}</div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="text-center mt-12">
+      <a href="{{ url_for('inscripcion') }}" class="btn-primary">
+        Inscribirme y reservar talleres →
+      </a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

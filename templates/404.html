@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Página no encontrada — {{ evento.nombre }}{% endblock %}
+
+{% block content %}
+
+<section class="section min-h-[70vh] flex items-center bg-grafito-50">
+  <div class="container-app max-w-xl text-center">
+    <div class="text-9xl font-display font-bold text-gradient mb-4">404</div>
+    <h1 class="text-3xl font-display font-bold text-grafito-900 mb-3">
+      Esta ruta no existe en nuestro mapa 🗺️
+    </h1>
+    <p class="text-grafito-600 mb-8">
+      La página que buscas no se encuentra disponible. Puede que el enlace esté roto o que la URL sea incorrecta.
+    </p>
+    <a href="{{ url_for('index') }}" class="btn-primary">
+      ← Volver al inicio
+    </a>
+  </div>
+</section>
+
+{% endblock %}

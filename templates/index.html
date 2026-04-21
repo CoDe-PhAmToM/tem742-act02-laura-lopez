@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ evento.nombre }} — {{ evento.slogan }}{% endblock %}
+
+{% block content %}
+
+{# ================ HERO ================ #}
+<section class="relative bg-gradient-hero text-white overflow-hidden">
+  {# Patrón geométrico decorativo #}
+  <div class="absolute inset-0 opacity-10">
+    <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="andean" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
+          <path d="M0 30 L15 15 L30 30 L45 15 L60 30" stroke="white" stroke-width="1" fill="none"/>
+          <path d="M0 45 L15 30 L30 45 L45 30 L60 45" stroke="white" stroke-width="1" fill="none"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#andean)" />
+    </svg>
+  </div>
+
+  {# Blobs de color #}
+  <div class="absolute top-0 right-0 w-96 h-96 bg-turquesa-500/30 rounded-full blur-3xl"></div>
+  <div class="absolute bottom-0 left-0 w-96 h-96 bg-dorado-500/20 rounded-full blur-3xl"></div>
+
+  <div class="container-app relative z-10 py-20 sm:py-28 lg:py-36">
+    <div class="max-w-4xl animate-fade-in">
+      <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm font-semibold mb-6">
+        <span class="w-2 h-2 rounded-full bg-dorado-400 animate-pulse-slow"></span>
+        12 · 13 · 14 de Junio 2026 · La Paz, Bolivia
+      </span>
+
+      <h1 class="text-5xl sm:text-6xl lg:text-7xl font-display font-bold leading-tight mb-6">
+        <span class="block">AndesCode</span>
+        <span class="block text-gradient">Summit 2026</span>
+      </h1>
+
+      <p class="text-xl sm:text-2xl font-display font-medium text-andes-100 mb-4">
+        {{ evento.slogan }}
+      </p>
+
+      <p class="text-base sm:text-lg text-andes-100/80 max-w-2xl mb-10 leading-relaxed">
+        {{ evento.descripcion }}
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4">
+        <a href="{{ url_for('inscripcion') }}" class="btn-accent text-lg">
+          🎟️ Inscribirme ahora
+        </a>
+        <a href="{{ url_for('agenda') }}" class="btn-ghost text-lg border border-white/30">
+          Ver agenda completa
+        </a>
+      </div>
+
+      {% if total_inscritos > 0 %}
+      <p class="mt-8 text-sm text-andes-100/70">
+        🔥 Ya somos <span class="font-bold text-dorado-400">{{ total_inscritos }}</span>
+        {% if total_inscritos == 1 %}persona inscrita{% else %}personas inscritas{% endif %}
+      </p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{# ================ ESTADÍSTICAS ================ #}
+<section class="bg-white border-b border-grafito-100">
+  <div class="container-app py-12">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div class="text-center">
+        <div class="text-4xl sm:text-5xl font-display font-bold text-andes-600">{{ evento.estadisticas.ponentes }}+</div>
+        <div class="text-sm text-grafito-600 font-medium mt-1">Ponentes</div>
+      </div>
+      <div class="text-center">
+        <div class="text-4xl sm:text-5xl font-display font-bold text-turquesa-500">{{ evento.estadisticas.talleres }}</div>
+        <div class="text-sm text-grafito-600 font-medium mt-1">Talleres</div>
+      </div>
+      <div class="text-center">
+        <div class="text-4xl sm:text-5xl font-display font-bold text-dorado-500">{{ evento.estadisticas.dias }}</div>
+        <div class="text-sm text-grafito-600 font-medium mt-1">Días intensos</div>
+      </div>
+      <div class="text-center">
+        <div class="text-4xl sm:text-5xl font-display font-bold text-grafito-800">{{ evento.estadisticas.paises }}</div>
+        <div class="text-sm text-grafito-600 font-medium mt-1">Países</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ================ EJES TEMÁTICOS ================ #}
+<section class="section pattern-andes">
+  <div class="container-app">
+    <div class="text-center mb-14">
+      <span class="badge bg-andes-100 text-andes-700 mb-4">Contenido</span>
+      <h2 class="section-title">Cinco ejes, un solo festival</h2>
+      <p class="section-subtitle">
+        Tres días explorando las tecnologías que están definiendo el futuro del software en Latinoamérica.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+      {% for eje in evento.ejes %}
+      <div class="card p-6 text-center">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-andes mx-auto flex items-center justify-center mb-4 shadow-lg">
+          <svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+        </div>
+        <h3 class="font-display font-bold text-grafito-900">{{ eje.nombre }}</h3>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ================ PONENTES DESTACADOS ================ #}
+<section class="section bg-grafito-50">
+  <div class="container-app">
+    <div class="text-center mb-14">
+      <span class="badge bg-turquesa-400/20 text-turquesa-600 mb-4">Speakers</span>
+      <h2 class="section-title">Ponentes destacados</h2>
+      <p class="section-subtitle">
+        Líderes técnicos de 6 países compartiendo su experiencia en keynotes, talleres y paneles.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {% for p in ponentes %}
+      <div class="card p-8 text-center">
+        <div class="w-24 h-24 mx-auto rounded-full bg-gradient-andes flex items-center justify-center text-white text-3xl font-display font-bold mb-4 shadow-lg">
+          {{ p.nombre.split()[0][0] }}{{ p.nombre.split()[-1][0] }}
+        </div>
+        <h3 class="font-display font-bold text-lg text-grafito-900">{{ p.nombre }}</h3>
+        <p class="text-sm text-andes-600 font-semibold">{{ p.cargo }}</p>
+        <p class="text-xs text-grafito-500 mt-1">📍 {{ p.pais }}</p>
+        <p class="text-sm text-grafito-600 mt-4 italic">"{{ p.tema }}"</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="text-center mt-10">
+      <a href="{{ url_for('ponentes') }}" class="btn-secondary">
+        Ver los 12 ponentes →
+      </a>
+    </div>
+  </div>
+</section>
+
+{# ================ CTA FINAL ================ #}
+<section class="section bg-gradient-andes text-white relative overflow-hidden">
+  <div class="absolute inset-0 opacity-10">
+    <div class="absolute top-10 right-10 w-64 h-64 bg-white rounded-full blur-3xl"></div>
+  </div>
+  <div class="container-app relative z-10 text-center">
+    <h2 class="text-4xl sm:text-5xl font-display font-bold mb-6">
+      ¿Listo para ser parte de la historia?
+    </h2>
+    <p class="text-lg text-andes-100 max-w-2xl mx-auto mb-10">
+      Los cupos son limitados. Asegura el tuyo y únete a la mayor comunidad tech de los Andes.
+    </p>
+    <a href="{{ url_for('inscripcion') }}" class="btn-accent text-lg">
+      Quiero inscribirme →
+    </a>
+  </div>
+</section>
+
+{% endblock %}

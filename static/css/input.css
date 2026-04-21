@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   AndesCode Summit 2026 — Estilos personalizados
+   ========================================================================== */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-sans text-grafito-900 bg-white antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  /* Botones */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all duration-200;
+  }
+  .btn-primary {
+    @apply btn bg-andes-600 text-white hover:bg-andes-700 shadow-lg shadow-andes-600/30 hover:shadow-andes-700/40 hover:-translate-y-0.5;
+  }
+  .btn-secondary {
+    @apply btn bg-white text-andes-700 border-2 border-andes-600 hover:bg-andes-50;
+  }
+  .btn-accent {
+    @apply btn bg-dorado-500 text-grafito-900 hover:bg-dorado-400 shadow-lg shadow-dorado-500/30 hover:-translate-y-0.5;
+  }
+  .btn-ghost {
+    @apply btn text-white/90 hover:text-white hover:bg-white/10;
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-white rounded-2xl shadow-lg shadow-grafito-900/5 border border-grafito-900/5 overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-andes-600/10 hover:-translate-y-1;
+  }
+
+  /* Formularios */
+  .form-label {
+    @apply block text-sm font-semibold text-grafito-800 mb-2;
+  }
+  .form-input {
+    @apply w-full px-4 py-3 rounded-xl border-2 border-grafito-200 bg-white text-grafito-900 placeholder:text-grafito-400 focus:border-andes-500 focus:ring-4 focus:ring-andes-500/20 focus:outline-none transition-all;
+  }
+  .form-select {
+    @apply form-input cursor-pointer;
+  }
+  .form-textarea {
+    @apply form-input resize-none;
+  }
+  .form-checkbox {
+    @apply w-5 h-5 rounded border-2 border-grafito-300 text-andes-600 focus:ring-2 focus:ring-andes-500/30 cursor-pointer;
+  }
+  .form-radio {
+    @apply w-5 h-5 border-2 border-grafito-300 text-andes-600 focus:ring-2 focus:ring-andes-500/30 cursor-pointer;
+  }
+  .form-error {
+    @apply text-sm text-red-600 mt-1;
+  }
+
+  /* Badges */
+  .badge {
+    @apply inline-block px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider;
+  }
+  .badge-keynote  { @apply badge bg-andes-100 text-andes-700; }
+  .badge-taller   { @apply badge bg-turquesa-400/20 text-turquesa-600; }
+  .badge-panel    { @apply badge bg-dorado-500/20 text-dorado-600; }
+  .badge-charla   { @apply badge bg-blue-100 text-blue-700; }
+  .badge-networking { @apply badge bg-pink-100 text-pink-700; }
+  .badge-hackathon{ @apply badge bg-red-100 text-red-700; }
+  .badge-break    { @apply badge bg-grafito-100 text-grafito-600; }
+
+  /* Container utilidad */
+  .container-app {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Secciones */
+  .section {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+  .section-title {
+    @apply text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-grafito-900 mb-4;
+  }
+  .section-subtitle {
+    @apply text-lg text-grafito-600 max-w-2xl mx-auto;
+  }
+
+  /* Patrón geométrico andino sutil (decorativo) */
+  .pattern-andes {
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(20, 184, 166, 0.08) 0%, transparent 50%);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-andes-400 via-andes-300 to-turquesa-400 bg-clip-text text-transparent;
+  }
+  .glass {
+    @apply bg-white/10 backdrop-blur-md border border-white/20;
+  }
+}

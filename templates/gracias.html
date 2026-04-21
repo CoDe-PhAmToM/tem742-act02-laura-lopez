@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}¡Inscripción confirmada! — {{ evento.nombre }}{% endblock %}
+
+{% block content %}
+
+<section class="section bg-grafito-50 min-h-[70vh] flex items-center">
+  <div class="container-app max-w-2xl">
+    <div class="card p-8 sm:p-12 text-center">
+
+      {# Icono de éxito #}
+      <div class="w-24 h-24 mx-auto rounded-full bg-turquesa-500 flex items-center justify-center mb-6 shadow-lg shadow-turquesa-500/30 animate-fade-in">
+        <svg class="w-14 h-14 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+        </svg>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl font-display font-bold text-grafito-900 mb-3">
+        ¡Todo listo, {{ inscrito.nombre }}! 🎉
+      </h1>
+      <p class="text-grafito-600 text-lg mb-8">
+        Tu inscripción a <span class="font-semibold text-andes-600">{{ evento.nombre }}</span> fue registrada con éxito.
+      </p>
+
+      {# Resumen de datos #}
+      <div class="bg-andes-50 rounded-xl p-6 text-left space-y-3 mb-8">
+        <div class="flex justify-between items-start gap-3 pb-3 border-b border-andes-100">
+          <span class="text-sm font-semibold text-grafito-500">Código de inscripción</span>
+          <span class="font-mono font-bold text-andes-700">ACS-{{ "%04d"|format(inscrito.id) }}</span>
+        </div>
+        <div class="flex justify-between gap-3">
+          <span class="text-sm text-grafito-600">Participante</span>
+          <span class="font-semibold text-grafito-900 text-right">{{ inscrito.nombre }} {{ inscrito.apellido }}</span>
+        </div>
+        <div class="flex justify-between gap-3">
+          <span class="text-sm text-grafito-600">Email</span>
+          <span class="font-medium text-grafito-900">{{ inscrito.email }}</span>
+        </div>
+        <div class="flex justify-between gap-3">
+          <span class="text-sm text-grafito-600">Modalidad</span>
+          <span class="font-medium text-grafito-900 capitalize">{{ inscrito.modalidad }}</span>
+        </div>
+        <div class="flex justify-between gap-3">
+          <span class="text-sm text-grafito-600">Talleres</span>
+          <span class="font-medium text-grafito-900 text-right">{{ inscrito.talleres|length }} seleccionados</span>
+        </div>
+        <div class="flex justify-between gap-3">
+          <span class="text-sm text-grafito-600">Fecha de registro</span>
+          <span class="font-medium text-grafito-900">{{ inscrito.fecha_registro }}</span>
+        </div>
+      </div>
+
+      <div class="bg-dorado-500/10 border-l-4 border-dorado-500 rounded-r-xl p-4 text-left mb-8">
+        <p class="text-sm text-grafito-700">
+          <strong>📧 Próximos pasos:</strong> Recibirás un email de confirmación con tu credencial QR
+          y la guía del asistente en las próximas 24 horas.
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <a href="{{ url_for('agenda') }}" class="btn-primary">Ver agenda del Summit</a>
+        <a href="{{ url_for('index') }}" class="btn-secondary">Volver al inicio</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

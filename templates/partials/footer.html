@@ -1,0 +1,51 @@
+<footer class="bg-grafito-950 text-grafito-300 mt-auto">
+  <div class="container-app py-12">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+
+      {# Col 1: Branding #}
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-10 h-10 rounded-xl bg-gradient-andes flex items-center justify-center text-white font-display font-bold text-xl">A</div>
+          <div>
+            <div class="font-display font-bold text-white leading-tight">AndesCode Summit 2026</div>
+            <div class="text-xs text-grafito-400">{{ evento.slogan }}</div>
+          </div>
+        </div>
+        <p class="text-sm text-grafito-400 max-w-md leading-relaxed">
+          {{ evento.descripcion }}
+        </p>
+      </div>
+
+      {# Col 2: Enlaces #}
+      <div>
+        <h4 class="text-white font-display font-bold mb-4 text-sm uppercase tracking-wider">Navegación</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="{{ url_for('index') }}" class="hover:text-andes-400 transition-colors">Inicio</a></li>
+          <li><a href="{{ url_for('agenda') }}" class="hover:text-andes-400 transition-colors">Agenda</a></li>
+          <li><a href="{{ url_for('ponentes') }}" class="hover:text-andes-400 transition-colors">Ponentes</a></li>
+          <li><a href="{{ url_for('inscripcion') }}" class="hover:text-andes-400 transition-colors">Inscripción</a></li>
+        </ul>
+      </div>
+
+      {# Col 3: Contacto #}
+      <div>
+        <h4 class="text-white font-display font-bold mb-4 text-sm uppercase tracking-wider">Contacto</h4>
+        <ul class="space-y-2 text-sm">
+          <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 mt-0.5 text-andes-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <span>{{ evento.sede }}</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 mt-0.5 text-andes-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            <span>info@andescodesummit.bo</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-grafito-800 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-grafito-500">
+      <p>© {{ anio_actual }} AndesCode Summit — Evento ficticio con fines académicos.</p>
+      <p>Desarrollado por <span class="text-andes-400 font-semibold">Jhon Kevin Laura Lopez</span> · UPEA · TEM-742</p>
+    </div>
+  </div>
+</footer>
